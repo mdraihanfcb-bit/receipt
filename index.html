@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>দেশীয় আঙিনা - রিসিট</title>
+<style>
+body{font-family:sans-serif;background:#f3f3f3;padding:20px}
+.box{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:10px}
+input{width:100%;padding:10px;margin:6px 0;box-sizing:border-box}
+button{background:#1a7a2e;color:#fff;border:0;padding:12px 20px;border-radius:8px;cursor:pointer}
+#receipt{border:2px solid #1a7a2e;padding:25px;margin-top:20px;text-align:center}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+td,th{border:1px solid #999;padding:10px;text-align:left}
+@media print{ .form{display:none} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="box">
+<div class="form">
+<h2>রিসিট তৈরি করুন</h2>
+<input id="name" placeholder="ক্রেতার নাম">
+<input id="mobile" placeholder="মোবাইল নম্বর">
+<input id="address" placeholder="ঠিকানা">
+<input id="product" placeholder="পণ্যের নাম" value="ঝোলা গুড়">
+<input id="qty" type="number" placeholder="পরিমাণ (কেজি)" value="1">
+<input id="price" type="number" placeholder="প্রতি কেজির দাম" value="350">
+<input id="delivery" type="number" placeholder="ডেলিভারি চার্জ" value="0">
+<button onclick="make()">রিসিট বানাও</button>
+<button onclick="window.print()">প্রিন্ট করো</button>
+</div>
+
+<div id="receipt">
+<h1 style="color:#1a7a2e">দেশীয় আঙিনা</h1>
+<p>গ্রাম, প্রকৃতি আর আপন ঘরের গল্প</p>
+<h3>কাস্টমার কপি</h3>
+<p id="info" style="text-align:left"></p>
+<table>
+<tr><th>পণ্য</th><th>পরিমাণ</th><th>দাম</th></tr>
+<tr><td id="rProduct"></td><td id="rQty"></td><td id="rPrice"></td></tr>
+<tr><td colspan="2">ডেলিভারি চার্জ</td><td id="rDelivery"></td></tr>
+<tr><td colspan="2"><b>সর্বমোট</b></td><td id="rTotal"></td></tr>
+</table>
+<p>ধন্যবাদ, আবার আসবেন 🌴</p>
+</div>
+</div>
+<script>
+function make(){
+  let qty=+document.getElementById('qty').value;
+  let price=+document.getElementById('price').value;
+  let delivery=+document.getElementById('delivery').value;
+  document.getElementById('info').innerHTML =
+    'নাম: '+document.getElementById('name').value+'<br>'+
+    'মোবাইল: '+document.getElementById('mobile').value+'<br>'+
+    'ঠিকানা: '+document.getElementById('address').value;
+  document.getElementById('rProduct').innerText=document.getElementById('product').value;
+  document.getElementById('rQty').innerText=qty+' কেজি';
+  document.getElementById('rPrice').innerText=(qty*price)+' টাকা';
+  document.getElementById('rDelivery').innerText=delivery+' টাকা';
+  document.getElementById('rTotal').innerText=(qty*price+delivery)+' টাকা';
+}
+make();
+</script>
+</body>
+</html>
